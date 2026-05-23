@@ -1,0 +1,29 @@
+/*
+500002b7
+00a00313
+0062a223
+00300313
+0062a023
+0082a383
+00c2a403
+*/
+
+
+
+
+// CSR Module test instructions
+02000093 // mem[0]  | PC=0x00: addi x1, x0, 0x20  (Load trap vector address: 0x20)
+30509073 // mem[1]  | PC=0x04: csrrw x0, mtvec, x1(Write x1 to mtvec. Trap handler is now at 0x20)
+b0002173 // mem[2]  | PC=0x08: csrrs x2, mcycle, x0(Read the 'mcycle' counter into x2)
+03000193 // mem[3]  | PC=0x0C: addi x3, x0, 0x30  (Load target return address: 0x30)
+34119073 // mem[4]  | PC=0x10: csrrw x0, mepc, x3 (Write x3 to mepc. MRET will jump here)
+00000013 // mem[5]  | PC=0x14: nop                (Hazard Delay: Let mepc reach MEM stage)
+00000073 // mem[8]  | PC=0x20: ecall              (TRAP HANDLER: If hit, triggers exception)
+00000013 // mem[6]  | PC=0x18: nop                (Hazard Delay: Let mepc reach WB stage)
+30200073 // mem[7]  | PC=0x1C: mret               (Return from trap! Jumps to mepc address -> 0x30)
+00000013 // mem[9]  | PC=0x24: nop                (Gap)
+00000013 // mem[10] | PC=0x28: nop                (Gap)
+09900213 // mem[12] | PC=0x30: addi x4, x0, 0x99  (SUCCESS: Target of the MRET instruction)   
+09900213 // mem[12] | PC=0x30: addi x4, x0, 0x99  (SUCCESS: Target of the MRET instruction)   
+09900213 // mem[12] | PC=0x30: addi x4, x0, 0x99  (SUCCESS: Target of the MRET instruction)   
+09900213 // mem[12] | PC=0x30: addi x4, x0, 0x99  (SUCCESS: Target of the MRET instruction)   
